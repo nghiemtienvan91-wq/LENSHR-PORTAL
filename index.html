@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b63"><title>LENS HR Portal</title>
+<style>
+:root{--navy:#173b63;--ink:#172538;--muted:#64748b;--line:#e5eaf1;--bg:#f4f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+.wrap{max-width:1050px;margin:auto;padding:22px 16px 40px}.hero{background:linear-gradient(125deg,#143557,#245b88);color:white;border-radius:22px;padding:26px;box-shadow:0 12px 30px #173b6322}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:13px;background:white;color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:20px}.brand b{letter-spacing:.08em;font-size:14px}.brand small{display:block;color:#c8d9ea;letter-spacing:.12em;font-size:10px}
+h1{font-size:clamp(28px,5vw,38px);margin:25px 0 5px}.hero p{margin:0;color:#d9e7f4;font-size:14px}
+.toolbar{display:flex;gap:12px;align-items:center;margin:22px 0 26px;flex-wrap:wrap}.search{flex:1;min-width:220px}.search input{width:100%;border:1px solid var(--line);border-radius:13px;padding:13px 15px;font-size:14px;outline:none}.search input:focus{border-color:#7aa7db;box-shadow:0 0 0 3px #2563eb18}.pill{border:1px solid var(--line);background:white;color:#475569;border-radius:999px;padding:9px 13px;font-size:12px}
+h2{font-size:15px;margin:24px 0 12px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.app{background:white;border:1px solid var(--line);border-radius:17px;padding:18px;text-decoration:none;color:inherit;display:flex;flex-direction:column;min-height:190px;transition:.18s;box-shadow:0 3px 12px #0f274008}.app:hover{transform:translateY(-3px);border-color:#b7cce4;box-shadow:0 12px 24px #0f274012}
+.top{display:flex;align-items:center;justify-content:space-between}.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:23px}.blue{background:#eaf2ff}.green{background:#e8f7ef}.orange{background:#fff2e5}.tag{font-size:10px;font-weight:700;border-radius:999px;padding:5px 8px;background:#eaf2ff;color:#245da0}
+h3{margin:17px 0 5px;font-size:17px}.app p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}.open{margin-top:auto;padding-top:17px;color:#2563eb;font-size:12px;font-weight:700}.empty{display:none;padding:25px;text-align:center;color:var(--muted);background:white;border:1px dashed var(--line);border-radius:14px}
+footer{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;color:#8290a2;font-size:11px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:14px 13px 32px}.hero{padding:22px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.app{min-height:155px}}
+</style></head><body><main class="wrap">
+<header class="hero"><div class="brand"><div class="logo">L</div><div><b>LENS VIỆT NAM</b><small>HUMAN RESOURCES PORTAL</small></div></div><h1>HR Workspace</h1><p>Cổng truy cập tập trung các ứng dụng Nhân sự và Tuyển dụng</p></header>
+<div class="toolbar"><label class="search"><input id="q" type="search" placeholder="Tìm ứng dụng..." aria-label="Tìm ứng dụng"></label><span class="pill">Dành cho HR</span></div>
+<h2>ỨNG DỤNG NHÂN SỰ &amp; TUYỂN DỤNG</h2>
+<section class="grid" id="apps">
+<a class="app" href="https://nghiemtienvan91-wq.github.io/V15-Nhap-thong-tin-phong-van/" id="v15Card"><div class="top"><div class="ico blue">👥</div><span class="tag">TUYỂN DỤNG</span></div><h3>V15 – Quản lý ứng viên</h3><p>Nhập thông tin phỏng vấn, tra cứu và quản lý dữ liệu ứng viên.</p><div class="open">Mở ứng dụng ↗</div></a>
+<a class="app" href="https://nghiemtienvan91-wq.github.io/cccd-qr-scanner/" target="_blank" rel="noopener"><div class="top"><div class="ico green">▦</div><span class="tag">TUYỂN DỤNG</span></div><h3>QR Scanner – CCCD</h3><p>Quét mã QR trên CCCD và chuyển thông tin vào quy trình tiếp nhận.</p><div class="open">Mở ứng dụng ↗</div></a>
+<a class="app" href="https://nghiemtienvan91-wq.github.io/phieu-luong-cong-nhan/" target="_blank" rel="noopener"><div class="top"><div class="ico orange">▤</div><span class="tag">TIỀN LƯƠNG</span></div><h3>Phiếu lương công nhân</h3><p>Truy cập công cụ phiếu lương công nhân.</p><div class="open">Mở ứng dụng ↗</div></a>
+</section><div class="empty" id="empty">Không tìm thấy ứng dụng phù hợp.</div>
+<footer><span>LENS VIỆT NAM · HR PORTAL</span><span>Phiên bản 1.0 · Cổng điều hướng nội bộ</span></footer>
+</main>
+<div id="v15Gate" style="display:none;position:fixed;inset:0;background:#0b1b2dcc;z-index:99;align-items:center;justify-content:center;padding:18px">
+  <form id="v15Form" style="background:white;width:min(100%,380px);padding:24px;border-radius:18px;box-shadow:0 20px 60px #0004">
+    <h2 style="margin:0 0 8px;font-size:20px">Truy cập V15</h2>
+    <p style="margin:0 0 16px;color:#64748b;font-size:13px">Vui lòng nhập mật khẩu để mở hệ thống.</p>
+    <input id="v15Password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required
+      style="width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;outline:none">
+    <p id="v15Error" style="display:none;color:#dc2626;font-size:12px;margin:8px 0 0">Mật khẩu không chính xác. Vui lòng thử lại.</p>
+    <div style="display:flex;gap:10px;margin-top:18px">
+      <button type="button" id="v15Cancel" style="flex:1;padding:11px;border:1px solid #cbd5e1;background:white;border-radius:10px;cursor:pointer">Hủy</button>
+      <button type="submit" style="flex:1;padding:11px;border:0;background:#245b88;color:white;border-radius:10px;font-weight:700;cursor:pointer">Xác nhận</button>
+    </div>
+  </form>
+</div>
+<script>
+const q=document.getElementById('q'),cards=[...document.querySelectorAll('.app')],empty=document.getElementById('empty');
+q.addEventListener('input',()=>{const s=q.value.trim().toLocaleLowerCase('vi');let n=0;cards.forEach(c=>{const show=c.innerText.toLocaleLowerCase('vi').includes(s);c.style.display=show?'flex':'none';if(show)n++});empty.style.display=n?'none':'block'});
+
+const v15Card=document.getElementById('v15Card');
+const gate=document.getElementById('v15Gate');
+const form=document.getElementById('v15Form');
+const passwordInput=document.getElementById('v15Password');
+const error=document.getElementById('v15Error');
+const v15Url=v15Card.href;
+v15Card.addEventListener('click',event=>{
+  event.preventDefault();
+  passwordInput.value='';
+  error.style.display='none';
+  gate.style.display='flex';
+  passwordInput.focus();
+});
+document.getElementById('v15Cancel').addEventListener('click',()=>{
+  gate.style.display='none';
+});
+form.addEventListener('submit',event=>{
+  event.preventDefault();
+  if(passwordInput.value === 'Lens2026@'){
+    gate.style.display='none';
+    window.open(v15Url,'_blank','noopener');
+  }else{
+    error.style.display='block';
+    passwordInput.select();
+  }
+});
+gate.addEventListener('click',event=>{
+  if(event.target===gate) gate.style.display='none';
+});
+</script></body></html>
